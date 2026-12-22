@@ -34,6 +34,7 @@ const modalClose = document.getElementById("modalClose");
 let currentItems = [];
 let showingBookmarks = false;
 let photoOnly = false;
+let draggedCourseIndex = null;
 
 function getImageUrl(item) {
   return (item.firstimage || item.firstimage2 || "").replace(/^http:\/\//i, "https://");
@@ -93,6 +94,22 @@ function moveCourseItem(index, direction) {
   [list[index], list[target]] = [list[target], list[index]];
   saveCourse(list);
 }
+function reorderCourseItem(fromIndex, toIndex) {
+  const list = getCourse();
+  if (
+    fromIndex === null ||
+    fromIndex === toIndex ||
+    fromIndex < 0 ||
+    toIndex < 0 ||
+    fromIndex >= list.length ||
+    toIndex >= list.length
+  ) {
+    return;
+  }
+  const [moved] = list.splice(fromIndex, 1);
+  list.splice(toIndex, 0, moved);
+  saveCourse(list);
+}
 function removeCourseItem(index) {
   const list = getCourse();
   list.splice(index, 1);
@@ -112,8 +129,11 @@ function renderCourse() {
     const q = encodeURIComponent(item.title);
     const li = document.createElement("li");
     li.className = "course-item";
+    li.draggable = true;
+    li.dataset.index = String(idx);
     li.innerHTML = `
       <div class="course-item-info">
+        <span class="course-drag-handle" title="드래그해서 순서 변경" aria-label="드래그해서 순서 변경">⋮⋮</span>
         <span class="course-step">${idx + 1}</span>
         <div>
           <div class="course-title">${item.title}</div>
@@ -130,6 +150,45 @@ function renderCourse() {
         <button class="del-btn">삭제</button>
       </div>
     `;
+
+    li.addEventListener("dragstart", (e) => {
+      draggedCourseIndex = idx;
+      li.classList.add("dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", String(idx));
+      }
+    });
+
+    li.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      if (draggedCourseIndex !== null && draggedCourseIndex !== idx) {
+        li.classList.add("drag-over");
+      }
+    });
+
+    li.addEventListener("dragleave", () => {
+      li.classList.remove("drag-over");
+    });
+
+    li.addEventListener("drop", (e) => {
+      e.preventDefault();
+      li.classList.remove("drag-over");
+      const from =
+        draggedCourseIndex !== null
+          ? draggedCourseIndex
+          : Number(e.dataTransfer?.getData("text/plain"));
+      reorderCourseItem(from, idx);
+      draggedCourseIndex = null;
+    });
+
+    li.addEventListener("dragend", () => {
+      draggedCourseIndex = null;
+      courseList.querySelectorAll(".course-item").forEach((el) => {
+        el.classList.remove("dragging", "drag-over");
+      });
+    });
+
     li.querySelector(".up-btn").addEventListener("click", () => moveCourseItem(idx, -1));
     li.querySelector(".down-btn").addEventListener("click", () => moveCourseItem(idx, 1));
     li.querySelector(".del-btn").addEventListener("click", () => removeCourseItem(idx));
