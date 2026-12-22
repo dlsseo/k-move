@@ -438,3 +438,26 @@ body {
   color: #ffffff;
   border-color: #1d4ed8;
 }
+.course-drag-handle {
+  cursor: grab;
+  color: #6b7280;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 4px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.course-drag-handle:active {
+  cursor: grabbing;
+}
+
+.course-item.dragging {
+  opacity: 0.45;
+  background: #eff6ff;
+}
+
+.course-item.drag-over {
+  outline: 2px dashed #2563eb;
+  outline-offset: -2px;
+}
