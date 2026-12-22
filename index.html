@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourPick - 나만의 국내 여행 가이드</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>TourPick</h1>
+    <p>지역·테마별 관광지를 찾고 나만의 여행 목록에 담아보세요</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <select id="areaSelect">
+        <option value="">전체 지역</option>
+        <option value="1">서울</option>
+        <option value="2">인천</option>
+        <option value="6">부산</option>
+        <option value="31">경기</option>
+        <option value="32">강원</option>
+        <option value="39">제주</option>
+      </select>
+
+      <select id="contentTypeSelect">
+        <option value="12">관광지</option>
+        <option value="15">축제/공연/행사</option>
+        <option value="39">음식점</option>
+        <option value="32">숙박</option>
+      </select>
+
+      <input type="text" id="keywordInput" placeholder="키워드 검색 (예: 한강, 바다)" />
+      <button id="searchBtn">검색</button>
+      <button id="nearbyBtn" type="button" class="btn-accent">내 주변</button>
+      <button id="randomBtn" type="button" class="btn-accent">오늘 어디 갈까?</button>
+      <button id="photoOnlyBtn" type="button" class="btn-toggle">사진 있는 곳만</button>
+      <button id="bookmarkToggleBtn" type="button" class="secondary">찜 목록 (<span id="bookmarkCount">0</span>)</button>
+    </section>
+
+    <!-- 당일치기 여행 코스 패널 -->
+    <section class="course-panel">
+      <div class="course-header">
+        <h2>나만의 당일치기 코스 (<span id="courseCount">0</span>)</h2>
+        <div class="course-actions">
+          <button id="openCourseMapBtn" type="button" class="btn-outline">코스 경로 보기</button>
+          <button id="copyCourseBtn" type="button" class="btn-outline">일정 복사</button>
+          <button id="clearCourseBtn" type="button" class="btn-outline danger">초기화</button>
+        </div>
+      </div>
+      <ol id="courseList" class="course-list">
+        <li class="course-empty">카드에서 <strong>+ 코스 담기</strong>를 눌러 일정을 순서대로 추가해 보세요.</li>
+      </ol>
+    </section>
+
+    <div id="statusMsg" class="status-msg"></div>
+    <section id="cardGrid" class="card-grid"></section>
+  </main>
+
+  <!-- 상세 정보 모달 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modalClose" type="button" class="modal-close">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalAddr"></p>
+      <p id="modalTel"></p>
+      <div class="modal-actions">
+        <a id="naverMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-map">네이버지도 길찾기</a>
+        <a id="kakaoMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-map kakao">카카오맵 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
